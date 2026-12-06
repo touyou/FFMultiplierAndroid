@@ -14,7 +14,6 @@ import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 
-/** Google Mobile Ads の起動とインタースティシャルの load / show。 */
 object AdManager {
     private var interstitial: InterstitialAd? = null
 
@@ -64,7 +63,6 @@ object AdManager {
         )
     }
 
-    /** ロード済みなら表示し、次回用に読み直す。 */
     fun showInterstitial(activity: Activity) {
         if (ScreenshotFixture.active) return
         val ad = interstitial ?: return

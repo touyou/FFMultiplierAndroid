@@ -100,7 +100,6 @@ private fun FFScaffold(
     }
 }
 
-/** 同点同順位でランク付けした上位 50 件。 */
 private data class RankedLocal(val rank: Int, val score: LocalScore)
 
 private fun rankLocal(scores: List<LocalScore>): List<RankedLocal> {
