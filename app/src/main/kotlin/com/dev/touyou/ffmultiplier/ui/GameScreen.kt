@@ -155,10 +155,12 @@ private fun DisplaySection(vm: GameViewModel, onExit: () -> Unit, showActions: B
 private fun ActionRow(vm: GameViewModel, modifier: Modifier) {
     // DELETE / DONE はどの幅でも同じ形(記号 + 文字)。狭いペインではスコアをボタンの上に出して幅を空ける
     BoxWithConstraints(modifier) {
+        // Column の中からは BoxWithConstraints の maxWidth を暗黙に参照できないので、先に取り出す
+        val stackActions = maxWidth < 240.dp
         if (maxWidth < 320.dp) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 ScoreBadge(vm.score)
-                if (maxWidth < 240.dp) {
+                if (stackActions) {
                     // 2 つ並ぶ幅も無いときは縦に積み、記号と文字は削らない
                     Column(
                         Modifier.padding(top = 8.dp),
