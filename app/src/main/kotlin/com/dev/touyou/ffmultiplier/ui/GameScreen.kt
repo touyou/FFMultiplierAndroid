@@ -40,6 +40,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
@@ -74,10 +75,11 @@ fun GameScreen(onExit: () -> Unit, vm: GameViewModel = viewModel()) {
     Box(Modifier.fillMaxSize().background(FFColor.blackBackground)) {
         // 半開きの折りたたみでは折り目に沿って、それ以外は横長なら左右・縦長なら上下に分ける。
         // 左右に分けたときは問題とキーを分け目に寄せ、横長のタブレットでも両者が離れないようにする
+        // HingeSplit はペインを物理的な左右に置くので、RTL でも分け目側へ寄るよう AbsoluteAlignment を使う
         HingeSplit(
             modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing),
             first = { sideBySide ->
-                Box(Modifier.fillMaxSize(), contentAlignment = if (sideBySide) Alignment.CenterEnd else Alignment.Center) {
+                Box(Modifier.fillMaxSize(), contentAlignment = if (sideBySide) AbsoluteAlignment.CenterRight else Alignment.Center) {
                     DisplaySection(vm, exit, showActions = !sideBySide, Modifier.widthIn(max = PaneMaxWidth).fillMaxSize())
                 }
             },
@@ -85,7 +87,7 @@ fun GameScreen(onExit: () -> Unit, vm: GameViewModel = viewModel()) {
             second = { sideBySide ->
                 Column(
                     Modifier.fillMaxSize().background(FFColor.blackBackground),
-                    horizontalAlignment = if (sideBySide) Alignment.Start else Alignment.CenterHorizontally,
+                    horizontalAlignment = if (sideBySide) AbsoluteAlignment.Left else Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
                     if (sideBySide) ActionRow(vm, Modifier.widthIn(max = PaneMaxWidth).fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp))
@@ -156,12 +158,24 @@ private fun ActionRow(vm: GameViewModel, modifier: Modifier) {
         if (maxWidth < 320.dp) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 ScoreBadge(vm.score)
-                Row(
-                    Modifier.fillMaxWidth().padding(top = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                ) {
-                    ActionButton("DELETE", Icons.Filled.Close, FFColor.red, vm::delete)
-                    ActionButton("DONE", Icons.Filled.Check, FFColor.green, vm::done)
+                if (maxWidth < 240.dp) {
+                    // 2 つ並ぶ幅も無いときは縦に積み、記号と文字は削らない
+                    Column(
+                        Modifier.padding(top = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        ActionButton("DELETE", Icons.Filled.Close, FFColor.red, vm::delete)
+                        ActionButton("DONE", Icons.Filled.Check, FFColor.green, vm::done)
+                    }
+                } else {
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                    ) {
+                        ActionButton("DELETE", Icons.Filled.Close, FFColor.red, vm::delete)
+                        ActionButton("DONE", Icons.Filled.Check, FFColor.green, vm::done)
+                    }
                 }
             }
         } else {
