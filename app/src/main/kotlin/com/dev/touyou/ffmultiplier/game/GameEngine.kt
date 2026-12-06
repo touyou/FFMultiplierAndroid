@@ -25,7 +25,6 @@ class GameEngine(private val problems: ArrayDeque<Problem> = ArrayDeque(makeProb
         input = input.dropLast(1)
     }
 
-    /** 解答を確定する。正解なら true。 */
     fun done(): Boolean {
         val problem = current ?: return false
         if (isFinished) return false

@@ -2,7 +2,6 @@ package com.dev.touyou.ffmultiplier.game
 
 import kotlin.random.Random
 
-/** 16 進 1 桁(0〜F)の掛け算 1 問。 */
 data class Problem(val left: Int, val right: Int) {
     val answer: String get() = (left * right).toString(16).uppercase()
 }

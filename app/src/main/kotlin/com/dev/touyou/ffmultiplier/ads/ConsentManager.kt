@@ -66,7 +66,6 @@ object ConsentManager {
         if (info.canRequestAds()) onDone()
     }
 
-    /** 同意の変更・撤回のフォームを出す。 */
     fun showPrivacyOptionsForm(activity: Activity, onDone: () -> Unit) {
         UserMessagingPlatform.showPrivacyOptionsForm(activity) { error ->
             error?.let { Log.w("ConsentManager", "privacy options form: ${it.message}") }

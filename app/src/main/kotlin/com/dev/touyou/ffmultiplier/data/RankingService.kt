@@ -26,7 +26,6 @@ class RankingService(private val context: Context, private val store: ScoreStore
     private val ref = FirebaseDatabase.getInstance().reference
     private val auth = FirebaseAuth.getInstance()
 
-    /** 自分のスコアを登録する。書き込めたら true。 */
     suspend fun register(name: String, score: Int): Boolean {
         if (ScreenshotFixture.active) return false
         val normalized = normalizedName(name)
