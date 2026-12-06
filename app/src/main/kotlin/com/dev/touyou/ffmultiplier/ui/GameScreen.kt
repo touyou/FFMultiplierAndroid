@@ -11,7 +11,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -41,6 +40,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
@@ -74,23 +74,24 @@ fun GameScreen(onExit: () -> Unit, vm: GameViewModel = viewModel()) {
 
     Box(Modifier.fillMaxSize().background(FFColor.blackBackground)) {
         // 半開きの折りたたみでは折り目に沿って、それ以外は横長なら左右・縦長なら上下に分ける。
-        // タブレットではマスが大きくなりすぎて指の移動が長くなるので、iOS の iPad と同じ上限で中央に寄せる
+        // 左右に分けたときは問題とキーを分け目に寄せ、横長のタブレットでも両者が離れないようにする
+        // HingeSplit はペインを物理的な左右に置くので、RTL でも分け目側へ寄るよう AbsoluteAlignment を使う
         HingeSplit(
             modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing),
             first = { sideBySide ->
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    DisplaySection(vm, exit, showActions = !sideBySide, Modifier.widthIn(max = 600.dp).fillMaxSize())
+                Box(Modifier.fillMaxSize(), contentAlignment = if (sideBySide) AbsoluteAlignment.CenterRight else Alignment.Center) {
+                    DisplaySection(vm, exit, showActions = !sideBySide, Modifier.widthIn(max = PaneMaxWidth).fillMaxSize())
                 }
             },
             // 左右に分けたときは DELETE / DONE をキーパッドの上に移し、入力から確定までの指の移動を短くする
             second = { sideBySide ->
                 Column(
                     Modifier.fillMaxSize().background(FFColor.blackBackground),
-                    horizontalAlignment = Alignment.CenterHorizontally,
+                    horizontalAlignment = if (sideBySide) AbsoluteAlignment.Left else Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    if (sideBySide) ActionRow(vm, Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp))
-                    Keypad(vm, Modifier.widthIn(max = 600.dp).heightIn(max = 680.dp).fillMaxWidth().weight(1f, fill = false).fillMaxHeight())
+                    if (sideBySide) ActionRow(vm, Modifier.widthIn(max = PaneMaxWidth).fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp))
+                    Keypad(vm, Modifier.widthIn(max = PaneMaxWidth).heightIn(max = 680.dp).fillMaxWidth().weight(1f, fill = false).fillMaxHeight())
                 }
             },
         )
@@ -152,18 +153,31 @@ private fun DisplaySection(vm: GameViewModel, onExit: () -> Unit, showActions: B
 
 @Composable
 private fun ActionRow(vm: GameViewModel, modifier: Modifier) {
-    // 操作側のペインが狭いときは DELETE / DONE を記号だけにし、さらに狭ければスコアをボタンの上に出す
+    // DELETE / DONE はどの幅でも同じ形(記号 + 文字)。狭いペインではスコアをボタンの上に出して幅を空ける
     BoxWithConstraints(modifier) {
-        val compact = maxWidth < 320.dp
-        if (maxWidth < 200.dp) {
+        // Column の中からは BoxWithConstraints の maxWidth を暗黙に参照できないので、先に取り出す
+        val stackActions = maxWidth < 240.dp
+        if (maxWidth < 320.dp) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 ScoreBadge(vm.score)
-                Row(
-                    Modifier.fillMaxWidth().padding(top = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                ) {
-                    ActionButton("DELETE", Icons.Filled.Close, FFColor.red, vm::delete, compact = true)
-                    ActionButton("DONE", Icons.Filled.Check, FFColor.green, vm::done, compact = true)
+                if (stackActions) {
+                    // 2 つ並ぶ幅も無いときは縦に積み、記号と文字は削らない
+                    Column(
+                        Modifier.padding(top = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        ActionButton("DELETE", Icons.Filled.Close, FFColor.red, vm::delete)
+                        ActionButton("DONE", Icons.Filled.Check, FFColor.green, vm::done)
+                    }
+                } else {
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                    ) {
+                        ActionButton("DELETE", Icons.Filled.Close, FFColor.red, vm::delete)
+                        ActionButton("DONE", Icons.Filled.Check, FFColor.green, vm::done)
+                    }
                 }
             }
         } else {
@@ -172,9 +186,9 @@ private fun ActionRow(vm: GameViewModel, modifier: Modifier) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                ActionButton("DELETE", Icons.Filled.Close, FFColor.red, vm::delete, compact)
+                ActionButton("DELETE", Icons.Filled.Close, FFColor.red, vm::delete)
                 ScoreBadge(vm.score)
-                ActionButton("DONE", Icons.Filled.Check, FFColor.green, vm::done, compact)
+                ActionButton("DONE", Icons.Filled.Check, FFColor.green, vm::done)
             }
         }
     }
@@ -212,18 +226,14 @@ private fun ActionButton(
     icon: ImageVector,
     background: Color,
     onClick: () -> Unit,
-    compact: Boolean = false,
 ) {
     Button(
         onClick = onClick,
         shape = CircleShape,
         colors = ButtonDefaults.buttonColors(containerColor = background, contentColor = Color.White),
-        contentPadding = if (compact) PaddingValues(horizontal = 12.dp) else ButtonDefaults.ContentPadding,
     ) {
-        Icon(icon, contentDescription = if (compact) title else null, modifier = Modifier.size(18.dp))
-        if (!compact) {
-            Text(title, fontFamily = FFFont.jostBold, fontSize = 16.sp, modifier = Modifier.padding(start = 6.dp))
-        }
+        Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
+        Text(title, fontFamily = FFFont.jostBold, fontSize = 16.sp, modifier = Modifier.padding(start = 6.dp))
     }
 }
 
@@ -331,3 +341,6 @@ fun ResultCard(score: Int, isHighScore: Boolean, onExit: () -> Unit) {
 
 // カード 2 枚(最小 80dp)と「×」、その間隔を足した問題の行の幅
 private val OperandRowWidth = 220.dp
+
+/** 問題・キーそれぞれの塊の最大幅。タブレットでキーが広がりすぎて指の移動が長くならないようにする */
+private val PaneMaxWidth = 480.dp
