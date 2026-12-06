@@ -1,6 +1,5 @@
 package com.dev.touyou.ffmultiplier.data
 
-/** ランキングの 1 行。 */
 data class RankEntry(val rank: Int, val score: Int, val name: String)
 
 data class RankedResult(val entries: List<RankEntry>, val myRank: Int, val myIndex: Int?)

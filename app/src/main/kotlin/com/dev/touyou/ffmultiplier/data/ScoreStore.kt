@@ -52,7 +52,6 @@ class ScoreStore(private val context: Context) {
         store.edit { it.remove(PLAYER_NAME) }
     }
 
-    /** 初回だけ true を返し、以後は false。 */
     suspend fun consumeFirstLaunch(): Boolean {
         var first = false
         store.edit {
