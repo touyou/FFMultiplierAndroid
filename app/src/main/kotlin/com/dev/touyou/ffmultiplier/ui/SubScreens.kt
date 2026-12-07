@@ -138,7 +138,7 @@ fun LocalScoreScreen(onClose: () -> Unit) {
             }
         },
     ) {
-        ScoreList(rankLocal(scores)) { "${it.rank}. ${it.score.score} points\n\t date: ${dateFormat.format(Date(it.score.epochMillis))}" }
+        ScoreList(rankLocal(scores).map { ScoreLine(it.rank, it.score.score, dateFormat.format(Date(it.score.epochMillis))) })
     }
 
     if (confirmDelete) {
@@ -218,7 +218,7 @@ fun OnlineRankingScreen(onClose: () -> Unit) {
         val shown = if (isTop) ranking.entries.take(50) else windowAround(ranking.entries, ranking.myIndex)
         // タブごとにスクロール位置を持たせる(切り替えても前のタブの位置のまま残らないように)
         key(isTop) {
-            ScoreList(shown, Modifier.weight(1f).padding(top = 16.dp)) { "${it.rank}. ${it.score} points\n\t ${it.name}" }
+            ScoreList(shown.map { ScoreLine(it.rank, it.score, it.name) }, Modifier.weight(1f).padding(top = 16.dp))
         }
         Text(
             "Your Rank: ${ranking.myRank}",
