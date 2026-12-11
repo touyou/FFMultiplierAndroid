@@ -44,7 +44,7 @@ class StoreScreenshotTest {
             settle()
             capture("01-home")
 
-            button("time attack").performClick()
+            button("TIME ATTACK").performClick()
             compose.waitForIdle()
             // 数問解いてスコアとコンボを積み、次の答えを 1 桁だけ打った所で撮る
             val start = System.currentTimeMillis()
@@ -66,7 +66,7 @@ class StoreScreenshotTest {
             capture("03-result")
 
             button("EXIT").performClick()
-            button("local score").performClick()
+            button("LOCAL SCORE").performClick()
             settle()
             capture("04-local-score")
         }

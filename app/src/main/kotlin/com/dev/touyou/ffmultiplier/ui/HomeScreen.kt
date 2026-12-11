@@ -47,10 +47,10 @@ fun HomeScreen(
                 modifier = Modifier.heightIn(max = 200.dp).padding(top = 32.dp, bottom = 24.dp),
             )
             val buttonModifier = Modifier.widthIn(max = 400.dp).fillMaxWidth()
-            FFButton("time attack", onClick = onTimeAttack, modifier = buttonModifier)
-            FFButton("local score", onClick = onLocalScore, modifier = buttonModifier, prominent = false)
-            FFButton("online ranking", onClick = onOnlineRanking, modifier = buttonModifier, prominent = false)
-            FFButton("settings", onClick = onSettings, modifier = buttonModifier, prominent = false)
+            FFButton("TIME ATTACK", onClick = onTimeAttack, modifier = buttonModifier)
+            FFButton("LOCAL SCORE", onClick = onLocalScore, modifier = buttonModifier, prominent = false)
+            FFButton("ONLINE RANKING", onClick = onOnlineRanking, modifier = buttonModifier, prominent = false)
+            FFButton("SETTINGS", onClick = onSettings, modifier = buttonModifier, prominent = false)
             Spacer(Modifier.heightIn(min = 24.dp))
         }
         BannerAd()
