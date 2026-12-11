@@ -1,3 +1,3 @@
-Spread the screen as wide as you like. The keys stay right next to the problem.
-- On tablets and half-open foldables split side by side, the problem and keypad now sit toward the fold
-- DELETE and DONE always show both the icon and the label
+The rankings are easier to read now. No more hiding from where you stand.
+- Ranking and local score rows now show rank, name (date for local scores) and points on one line
+- The big buttons on the home screen are now all uppercase, matching the iPhone version
