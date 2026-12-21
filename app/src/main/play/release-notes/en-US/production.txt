@@ -1,3 +1,3 @@
-The rankings are easier to read now. No more hiding from where you stand.
-- Ranking and local score rows now show rank, name (date for local scores) and points on one line
-- The big buttons on the home screen are now all uppercase, matching the iPhone version
+Now you'll feel it when you're wrong. And yes, I'll show you the right answer.
+- Right and wrong answers now feel different with a short vibration
+- When you miss, the correct answer flashes on screen for a moment
