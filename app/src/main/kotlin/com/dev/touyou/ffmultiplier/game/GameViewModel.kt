@@ -34,7 +34,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     var askName by mutableStateOf(false)
         private set
 
-    data class Toast(val id: Long, val text: String)
+    /** [detail] は不正解のときの正しい答え。読み取れるよう少し長く出す。 */
+    data class Toast(val id: Long, val accepted: Boolean, val text: String, val detail: String? = null)
     data class GameResult(val score: Int, val isHighScore: Boolean)
 
     private val timer = viewModelScope.launch {
@@ -63,8 +64,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     fun done() {
         if (engine.isFinished) return
+        val problem = engine.current
         val accepted = engine.done()
-        toast = Toast(System.nanoTime(), if (accepted) "accepted" else "failed")
+        toast = if (accepted) {
+            Toast(System.nanoTime(), accepted = true, text = "accepted")
+        } else {
+            Toast(System.nanoTime(), accepted = false, text = "failed", detail = problem?.equation)
+        }
         version++
     }
 
