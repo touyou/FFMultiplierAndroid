@@ -4,6 +4,7 @@ import kotlin.random.Random
 
 data class Problem(val left: Int, val right: Int) {
     val answer: String get() = (left * right).toString(16).uppercase()
+    val equation: String get() = "${hexDigit(left)} × ${hexDigit(right)} = $answer"
 }
 
 fun hexDigit(value: Int): String = value.toString(16).uppercase()

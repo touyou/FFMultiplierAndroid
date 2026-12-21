@@ -46,8 +46,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -272,23 +274,28 @@ private fun Keypad(vm: GameViewModel, modifier: Modifier) {
 @Composable
 private fun ToastOverlay(vm: GameViewModel) {
     val toast = vm.toast
+    val haptic = LocalHapticFeedback.current
     LaunchedEffect(toast?.id) {
         if (toast != null) {
-            delay(700)
+            haptic.performHapticFeedback(if (toast.accepted) HapticFeedbackType.Confirm else HapticFeedbackType.Reject)
+            delay(if (toast.detail == null) 700 else 1200)
             vm.clearToast(toast.id)
         }
     }
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         AnimatedVisibility(visible = toast != null, enter = fadeIn() + scaleIn(), exit = fadeOut()) {
-            Text(
-                toast?.text.orEmpty(),
-                fontFamily = FFFont.jostBold,
-                fontSize = 20.sp,
-                color = FFColor.white,
-                modifier = Modifier
+            Column(
+                Modifier
                     .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(16.dp))
                     .padding(horizontal = 28.dp, vertical = 14.dp),
-            )
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(toast?.text.orEmpty(), fontFamily = FFFont.jostBold, fontSize = 20.sp, color = FFColor.white)
+                toast?.detail?.let {
+                    Text(it, fontFamily = FFFont.jostBold, fontSize = 28.sp, color = FFColor.green)
+                }
+            }
         }
     }
 }

@@ -16,6 +16,12 @@ class GameEngineTest {
     }
 
     @Test
+    fun equationShowsOperandsAndAnswerInHex() {
+        assertEquals("F × F = E1", Problem(15, 15).equation)
+        assertEquals("2 × 5 = A", Problem(2, 5).equation)
+    }
+
+    @Test
     fun inputIsLimitedToTwoDigits() {
         val e = engine(Problem(1, 1))
         e.tapNumber(10)
