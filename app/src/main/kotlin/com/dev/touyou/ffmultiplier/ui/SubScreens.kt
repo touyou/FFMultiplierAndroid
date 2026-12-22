@@ -224,7 +224,7 @@ fun OnlineRankingScreen(onClose: () -> Unit) {
             "Your Rank: ${ranking.myRank}",
             fontFamily = FFFont.jostMedium,
             fontSize = 14.sp,
-            color = Color(0xFF555555),
+            color = FFColor.mutedText,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().background(FFColor.whiteBackground).padding(vertical = 6.dp),
         )
@@ -274,7 +274,7 @@ fun SettingsScreen(onClose: () -> Unit) {
         title = "Settings",
         background = FFColor.settingGray,
         onClose = onClose,
-        titleColor = Color.Black,
+        titleColor = FFColor.blackReversible,
         actions = {
             TextButton(onClick = {
                 scope.launch {
@@ -398,7 +398,7 @@ private fun LicensesScreen(onClose: () -> Unit) {
     }
     var showFontLicenses by rememberSaveable { mutableStateOf(false) }
 
-    FFScaffold(title = "Open Source Licenses", background = FFColor.settingGray, onClose = onClose, titleColor = Color.Black) {
+    FFScaffold(title = "Open Source Licenses", background = FFColor.settingGray, onClose = onClose, titleColor = FFColor.blackReversible) {
         LibrariesContainer(
             libraries = libraries,
             modifier = Modifier.weight(1f).fillMaxWidth(),

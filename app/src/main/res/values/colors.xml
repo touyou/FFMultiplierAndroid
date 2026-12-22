@@ -7,8 +7,10 @@
     <color name="ff_dark_gray">#676767</color>
     <color name="ff_gray">#BBBBBB</color>
     <color name="ff_green">#85BF5D</color>
+    <color name="ff_home_background">#F9F8F5</color>
     <color name="ff_green_background">#85BF5D</color>
     <color name="ff_light_gray_background">#333333</color>
+    <color name="ff_muted_text">#555555</color>
     <color name="ff_red">#B33737</color>
     <color name="ff_setting_gray">#EFEFF4</color>
     <color name="ff_white">#F9F8F5</color>
