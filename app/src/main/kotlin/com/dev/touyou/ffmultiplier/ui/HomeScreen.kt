@@ -32,7 +32,7 @@ fun HomeScreen(
     onSettings: () -> Unit,
 ) {
     Column(
-        Modifier.fillMaxSize().background(FFColor.white).windowInsetsPadding(WindowInsets.safeDrawing),
+        Modifier.fillMaxSize().background(FFColor.homeBackground).windowInsetsPadding(WindowInsets.safeDrawing),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(

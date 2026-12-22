@@ -37,6 +37,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -232,7 +233,7 @@ private fun ActionButton(
     Button(
         onClick = onClick,
         shape = CircleShape,
-        colors = ButtonDefaults.buttonColors(containerColor = background, contentColor = Color.White),
+        colors = ButtonDefaults.buttonColors(containerColor = background, contentColor = MaterialTheme.colorScheme.onPrimary),
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
         Text(title, fontFamily = FFFont.jostBold, fontSize = 16.sp, modifier = Modifier.padding(start = 6.dp))
@@ -318,8 +319,8 @@ fun ResultCard(score: Int, isHighScore: Boolean, onExit: () -> Unit) {
                 Modifier.background(FFColor.red, CircleShape).padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Icons.Filled.Star, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
-                Text("High Score", fontFamily = FFFont.jostBold, fontSize = 15.sp, color = Color.White, modifier = Modifier.padding(start = 6.dp))
+                Icon(Icons.Filled.Star, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
+                Text("High Score", fontFamily = FFFont.jostBold, fontSize = 15.sp, color = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.padding(start = 6.dp))
             }
         }
         Text(
