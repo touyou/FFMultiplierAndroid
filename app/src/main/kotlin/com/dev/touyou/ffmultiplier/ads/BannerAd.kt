@@ -20,7 +20,7 @@ import com.google.android.gms.ads.AdView
 /** 画面下部の標準バナー(320x50)。iOS 版と同じくレイアウトを圧迫しない固定サイズにする。 */
 @Composable
 fun BannerAd(modifier: Modifier = Modifier) {
-    if (ScreenshotFixture.active) return
+    if (ScreenshotFixture.active || AgeSignal.isKnownMinor) return
     // 同意が取れて SDK を起動するまでは枠だけ確保し、レイアウトがずれないようにする
     if (!AdManager.isStarted) {
         Spacer(modifier.fillMaxWidth().height(50.dp))

@@ -26,7 +26,7 @@ object AdManager {
 
     /** 同意が取れていれば SDK を起動し、インタースティシャルを事前ロードする。何度呼んでもよい。 */
     fun startIfAllowed(context: Context) {
-        if (isStarted || !ConsentManager.canRequestAds) return
+        if (isStarted || AgeSignal.isKnownMinor || !ConsentManager.canRequestAds) return
         isStarted = true
         MobileAds.initialize(context) {}
         loadInterstitial(context)
