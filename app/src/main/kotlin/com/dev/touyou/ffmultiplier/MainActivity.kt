@@ -15,8 +15,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dev.touyou.ffmultiplier.ads.AdManager
+import com.dev.touyou.ffmultiplier.ads.AgeSignal
 import com.dev.touyou.ffmultiplier.ads.ConsentManager
 import com.dev.touyou.ffmultiplier.game.GameViewModel
 import com.dev.touyou.ffmultiplier.ui.FFTheme
@@ -26,6 +28,7 @@ import com.dev.touyou.ffmultiplier.ui.LocalScoreScreen
 import com.dev.touyou.ffmultiplier.ui.OnlineRankingScreen
 import com.dev.touyou.ffmultiplier.ui.SettingsScreen
 import com.dev.touyou.ffmultiplier.ui.TutorialDialog
+import kotlinx.coroutines.launch
 
 private enum class Screen { Home, Game, LocalScore, OnlineRanking, Settings }
 
@@ -42,8 +45,15 @@ class MainActivity : ComponentActivity() {
         if (ScreenshotFixture.active) {
             consentSettled.value = true
         } else {
-            ConsentManager.gatherConsent(this, onSettled = { consentSettled.value = true }) {
-                AdManager.startIfAllowed(applicationContext)
+            lifecycleScope.launch {
+                AgeSignal.resolve(this@MainActivity)
+                if (AgeSignal.isKnownMinor) {
+                    consentSettled.value = true
+                    return@launch
+                }
+                ConsentManager.gatherConsent(this@MainActivity, onSettled = { consentSettled.value = true }) {
+                    AdManager.startIfAllowed(applicationContext)
+                }
             }
         }
         // 作り直しやプロセス終了後の復帰では、システムが元の intent をもう一度渡してくるので読まない
