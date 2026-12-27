@@ -1,3 +1,3 @@
-For everyone playing in dark mode at night: the colors are now easier on the eyes.
-- In dark mode, the home and settings screens now have dark backgrounds
-- Buttons and ranking text in dark mode are easier to read
+Thank you for playing. We changed how ads work so people of every age can enjoy the game.
+- Only in regions where the law requires it, the app receives your age range from Google Play
+- If you are under 18, no ads are shown
